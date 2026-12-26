@@ -15,6 +15,9 @@ async function withAppFixture(run) {
   const app = path.join(root, "app");
   fs.cpSync(path.join(sourceRoot, "app"), app, { recursive: true });
   fs.mkdirSync(path.join(root, ".claude", "skills", "roast-room"), { recursive: true });
+  const roster = path.join(".claude", "skills", "roast-room", "roster.json");
+  fs.copyFileSync(path.join(sourceRoot, roster), path.join(root, roster));
+  fs.cpSync(path.join(sourceRoot, ".claude", "agents"), path.join(root, ".claude", "agents"), { recursive: true });
   const load = async (relativePath) => import(`${pathToFileURL(path.join(app, relativePath)).href}?fixture=${randomUUID()}`);
   try {
     await run({ root, app, load });
